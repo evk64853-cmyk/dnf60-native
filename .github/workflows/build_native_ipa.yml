@@ -1,4 +1,4 @@
-name: Build Native Cartoon DNF60 IPA
+name: archive Native Cartoon DNF60 IPA
 
 on:
   push:
@@ -18,13 +18,13 @@ jobs:
       - name: 3. Generate Native Xcode Project
         run: xcodegen generate
 
-      - name: 4. Build Native iOS App Archive
+      - name: 4. archive Native iOS App Archive
         run: |
           xcodebuild -project DNF60Native.xcodeproj \
             -scheme DNF60Native \
             -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath build/DNF60Native.xcarchive \
+            -archivePath archive/DNF60Native.xcarchive \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -32,13 +32,13 @@ jobs:
 
       - name: 5. Package Unsigned Native IPA
         run: |
-          mkdir -p build/Payload
-          cp -r build/DNF60Native.xcarchive/Products/Applications/DNF60单机版.app build/Payload/
-          cd build && zip -r DNF60_卡通原生版_未签名.ipa Payload
+          mkdir -p archive/Payload
+          cp -r archive/DNF60Native.xcarchive/Products/Applications/DNF60单机版.app archive/Payload/
+          cd archive && zip -r DNF60_卡通原生版_未签名.ipa Payload
 
       - name: 6. Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
           name: DNF60_Native_Cartoon_IPA
-          path: build/DNF60_卡通原生版_未签名.ipa
+          path: archive/DNF60_卡通原生版_未签名.ipa
 
